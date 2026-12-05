@@ -181,7 +181,10 @@ public class RenameNameTagScreen extends Screen {
 
 	//~ if >26 'render(' -> 'extractRenderState(' {
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics
+								   //? if <26.4
+			//, int mouseX, int mouseY, float delta
+	) {
 		//? if <26
 		//this.renderBackground(graphics, mouseX, mouseY, delta);
 
@@ -216,7 +219,10 @@ public class RenameNameTagScreen extends Screen {
 		}
 
 		//? if >26 {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics
+				//? if <26.4
+				//, mouseX, mouseY, delta
+		);
 		//?} else {
 		/*for (Renderable renderable : ((ScreenAccessor) this).getRenderables()) {
 			renderable.extractRenderState(graphics, mouseX, mouseY, delta);

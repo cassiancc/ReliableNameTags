@@ -152,17 +152,7 @@ neoForge {
 dependencies {
     // McQoy
     implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel")}+${property("deps.minecraft")}")
-
-    // YACL  - required by McQoy
-    if (hasProperty("deps.yacl")) {
-        runtimeOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-neoforge")
-    }
-    if (hasProperty("deps.mcqoy")) {
-        implementation("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-    }
 
     if (hasProperty("deps.rrv")) {
         implementation("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${property("deps.rrv")}+${property("deps.minecraft")}")

@@ -6,14 +6,13 @@ import java.util.List;
 import cc.cassian.reliablenametags.ReliableNameTags;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.util.ExtraCodecs;
 
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public record ConfigEnabledResourceCondition(List<String> options) implements ResourceCondition {
 	public static final MapCodec<ConfigEnabledResourceCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -29,9 +28,15 @@ public record ConfigEnabledResourceCondition(List<String> options) implements Re
     return FabricEntrypoint.CONFIG_ENABLED;
   }
 
-	public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
+	public boolean test(HolderGetter.@Nullable Provider provider) {
 		return ReliableNameTags.test(options);
 	}
+
+	//? if <26.4 {
+	/*public boolean test(net.minecraft.resources.RegistryOps.RegistryInfoLookup registryInfo) {
+		return ReliableNameTags.test(options);
+	}
+	*///?}
 
 	public boolean test(HolderLookup.Provider registryLookup) {
 		return ReliableNameTags.test(options);

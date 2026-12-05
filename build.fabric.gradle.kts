@@ -140,22 +140,12 @@ dependencies {
     loomx.applyMojangMappings()
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric-loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
-
-    // Kaleido + McQoy
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    modLocalRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
     modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
-    include("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}")
 
-    // Mod Menu - required by McQoy
+    // Mod Menu
     if (hasProperty("deps.modmenu"))
         modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 
-    // YACL - required by McQoy
-    if (hasProperty("deps.yacl")) {
-        modLocalRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-    }
     if (hasProperty("deps.rrv")) {
         modImplementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}")
     }
@@ -252,7 +242,6 @@ publishMods {
         requires("fabric-api")
         requires("asphodel-api")
         requires("placeholder-api")
-        optional("mcqoy")
     }
 
     curseforge {
